@@ -1,6 +1,7 @@
+import { Link } from 'react-router-dom'
 import './Footer.css'
 
-function Footer({ setCurrentPage }) {
+function Footer() {
     return (
         <footer className="footer">
             <div className="footer-content">
@@ -11,10 +12,10 @@ function Footer({ setCurrentPage }) {
                 
                 <div className="footer-links">
                     <h3>Навигация</h3>
-                    <button onClick={() => setCurrentPage('home')}>Главная</button>
-                    <button onClick={() => setCurrentPage('lecturers')}>Лекторы</button>
-                    <button onClick={() => setCurrentPage('reviews')}>Отзывы</button>
-                    <button onClick={() => setCurrentPage('about')}>О нас</button>
+                    <Link to="/">Главная</Link>
+                    <Link to="/lecturers">Лекторы</Link>
+                    <Link to="/reviews">Отзывы</Link>
+                    <Link to="/about">О нас</Link>
                 </div>
 
                 <div className="footer-contacts">

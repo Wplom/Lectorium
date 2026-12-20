@@ -1,26 +1,30 @@
+import { memo } from 'react'
+import { Link } from 'react-router-dom'
 import './LecturerCard.css'
 
-function LecturerCard({ lecturer, onClick }) {
+function LecturerCard({ lecturer, onPreview }) {
+    if (import.meta.env.DEV) {
+        console.log('Рендер карточки: ' + lecturer.name)
+    }
+
     return (
-        <article className="lecturer-card" onClick={onClick}>
-            <div className="lecturer-photo-wrapper">
-                <img 
-                    src={lecturer.photo} 
-                    alt={lecturer.name} 
-                    className="lecturer-photo"
-                    onError={(e) => {
-                        e.target.src = 'https://via.placeholder.com/300x300?text=Фото' 
-                    }}
-                />
-            </div>
-            <div className="lecturer-info">
-                <h3>{lecturer.name}</h3>
-                <p className="lecturer-degree">Учёная степень:{lecturer.degree}</p>
-                <p className="lecturer-subject">{lecturer.disciplines[0].title}</p>
-                <button className="lecturer-btn">Подробнее</button>
-            </div>
+        <article className="lecturer-card">
+            <Link className="lecturer-link" to={'/lecturers/' + lecturer.id} state={{ fromList: true }}>
+                <div className="lecturer-photo-wrapper">
+                    <img src={lecturer.photo} alt="" className="lecturer-photo" />
+                </div>
+                <div className="lecturer-info">
+                    <h3>{lecturer.name}</h3>
+                    <p className="lecturer-degree">Учёная степень: {lecturer.degree}</p>
+                    <p className="lecturer-subject">{lecturer.disciplines[0].title}</p>
+                    <span className="lecturer-btn">Подробнее</span>
+                </div>
+            </Link>
+            <button type="button" className="quick-view" onClick={() => onPreview(lecturer)}>
+                Быстрый просмотр
+            </button>
         </article>
     )
 }
 
-export default LecturerCard
+export default memo(LecturerCard)

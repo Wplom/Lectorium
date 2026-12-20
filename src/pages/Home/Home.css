@@ -228,3 +228,31 @@
 
    
 }
+.home-partners {
+    margin-top: 32px;
+    text-align: center;
+}
+
+.home-partners a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    color: #6d28d9;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.home-partners img {
+    width: 140px;
+    height: 80px;
+    padding: 12px;
+    border-radius: 14px;
+    object-fit: contain;
+    background: white;
+}
+
+.dark-theme .home-partners a {
+    color: #c4b5fd;
+}

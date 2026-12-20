@@ -1,6 +1,10 @@
+import { useState } from 'react'
+import BookingModal from '../BookingModal/BookingModal'
 import './LecturerDetails.css'
 
 function LecturerDetails({ lecturer }) {
+    const [bookingOpen, setBookingOpen] = useState(false)
+
     return (
         <div className="details-wrapper">
             <div className="details-header">
@@ -8,15 +12,21 @@ function LecturerDetails({ lecturer }) {
                     src={lecturer.photo} 
                     alt={lecturer.name} 
                     className="details-photo"
-                    onError={(e) => { e.target.src = 'https://via.placeholder.com/300x300?text=Фото' }}
                 />
                 <div className="details-info">
                     <h1>{lecturer.name}</h1>
                     <p><strong>Образование:</strong> {lecturer.education}</p>
                     <p><strong>Стаж:</strong> {lecturer.experience}</p>
                     <p><strong>Учёная степень:</strong> {lecturer.degree}</p>
+                    <button className="primary-button" onClick={() => setBookingOpen(true)}>
+                        Записаться на занятие
+                    </button>
                 </div>
             </div>
+
+            {bookingOpen && (
+                <BookingModal lecturer={lecturer} onClose={() => setBookingOpen(false)} />
+            )}
 
             <div className="details-disciplines">
                 <h2>Преподаваемые дисциплины</h2>

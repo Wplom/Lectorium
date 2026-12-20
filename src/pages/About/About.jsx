@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router-dom'
 import './About.css'
 import PageHeader from '../../components/PageHeader/PageHeader'
 import CtaBanner from '../../components/CtaBanner/CtaBanner'
@@ -22,10 +23,10 @@ const platformValues = [
     }
 ]
 
-function About({ setCurrentPage }) {
+function About() {
+    const navigate = useNavigate()
     return (
         <main className="about-page">
-            {}
             <PageHeader 
                 label="О платформе"
                 title="Мы упрощаем процесс подбора, бронирования и организации лекций, помогая находить экспертов, которые не просто делятся знаниями, но и вдохновляют аудиторию."
@@ -47,7 +48,6 @@ function About({ setCurrentPage }) {
                 </div>
             </section>
 
-            {}
             <section className="about-values">
                 <div className="section-heading">
                     <span>Наши принципы</span>
@@ -65,13 +65,12 @@ function About({ setCurrentPage }) {
                 </div>
             </section>
 
-            {}
            <CtaBanner 
                 label="Начните сегодня"
                 title="Готовы найти своего наставника?"
                 description="Ознакомьтесь с нашими лекторами и выберите того, кто поможет вам достичь ваших целей."
                 buttonText="Перейти к лекторам"
-                onClick={() => setCurrentPage('lecturers')}
+                onClick={() => navigate('/lecturers')}
             />
         </main>
     )

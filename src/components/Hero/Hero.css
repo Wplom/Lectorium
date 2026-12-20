@@ -139,7 +139,7 @@
 
 .hero-image {
     display: block;
-    width: 375px;         
+    width: min(100%, 375px);
     height: 300px;
     margin: 0 auto 24px;
     

@@ -90,3 +90,36 @@
 .dark-theme .lecturer-subject {
     color: #d4cddd;
 }
+.lecturer-link {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    text-decoration: none;
+    text-align: left;
+}
+
+.lecturer-link:focus-visible {
+    outline-offset: -3px;
+}
+
+.lecturer-btn {
+    text-align: center;
+}
+
+.quick-view {
+    margin: -8px 20px 14px;
+    padding: 8px;
+    border: none;
+    background: transparent;
+    color: #6d28d9;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.quick-view:hover {
+    text-decoration: underline;
+}
+
+.dark-theme .quick-view {
+    color: #c4b5fd;
+}

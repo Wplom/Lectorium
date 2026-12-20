@@ -1,69 +1,28 @@
-import { useState, useEffect } from 'react'
+import { Route, Routes } from 'react-router-dom'
+import Layout from './components/Layout/Layout'
+import HomePage from './pages/Home/Home'
+import AboutPage from './pages/About/About'
+import LecturersPage from './pages/Lecturers/Lecturers'
+import LecturerDetailPage from './pages/LecturerDetail/LecturerDetailPage'
+import Partners from './pages/Partners/Partners'
+import Reviews from './pages/Reviews/Reviews'
+import Login from './pages/Login/Login'
+import NotFound from './pages/NotFound/NotFound'
 import './App.css'
 
-import Header from './components/Header/Header'
-import Footer from './components/Footer/Footer'
-
-
-import Partners from './pages/Partners/Partners.jsx'
-import Home from './pages/Home/Home.jsx'
-import About from './pages/About/About.jsx'
-import Lecturers from './pages/Lecturers/Lecturers.jsx'
-import Reviews from './pages/Reviews/Reviews.jsx'
-import Login from './pages/Login/Login.jsx'
-
-function App() {
-    const [currentPage, setCurrentPage] = useState('home')
-    const [isDarkTheme, setIsDarkTheme] = useState(false)
-     useEffect(() => {
-        if (isDarkTheme) {
-            document.body.classList.add('dark-theme')
-        } else {
-            document.body.classList.remove('dark-theme')
-        }
-    }, [isDarkTheme])
-
-    function toggleTheme() {
-        setIsDarkTheme((previousTheme) => !previousTheme)
-    }
-
-    function renderCurrentPage() {
-        switch (currentPage) {
-            case 'partners':
-                return <Partners />
-
-            case 'about':
-                return <About setCurrentPage={setCurrentPage} />
-
-            case 'lecturers':
-                return <Lecturers />
-
-            case 'reviews':
-                return <Reviews />
-
-            case 'login':
-                return <Login setCurrentPage={setCurrentPage} />
-
-            default:
-                return (
-                    <Home setCurrentPage={setCurrentPage} />
-                )
-        }
-    }
-
+export default function App() {
     return (
-        <div className="app">
-            <Header
-                currentPage={currentPage}
-                setCurrentPage={setCurrentPage}
-                isDarkTheme={isDarkTheme}
-                toggleTheme={toggleTheme}
-            />
-
-            {renderCurrentPage()}
-            <Footer setCurrentPage={setCurrentPage} />
-        </div>
+        <Routes>
+            <Route element={<Layout />}>
+                <Route path="/" element={<HomePage />} />
+                <Route path="/lecturers" element={<LecturersPage />} />
+                <Route path="/lecturers/:id" element={<LecturerDetailPage />} />
+                <Route path="/about" element={<AboutPage />} />
+                <Route path="/partners" element={<Partners />} />
+                <Route path="/reviews" element={<Reviews />} />
+                <Route path="/login" element={<Login />} />
+                <Route path="*" element={<NotFound />} />
+            </Route>
+        </Routes>
     )
 }
-
-export default App

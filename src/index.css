@@ -28,3 +28,28 @@ select {
 #root {
     min-height: 100vh;
 }
+.header-logo, .navigation-link, .footer-links a, .primary-button, .secondary-button {
+    text-decoration: none;
+}
+
+.navigation-link, .primary-button, .secondary-button {
+    text-align: center;
+}
+
+@media (max-width: 900px) {
+    .app .header {
+        position: static;
+        gap: 12px;
+    }
+}
+
+@media (max-width: 550px) {
+    .app .navigation {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.app main {
+    overflow-wrap: anywhere;
+}

@@ -1,0 +1,118 @@
+html:has(.modal[open]) {
+    overflow: hidden;
+}
+
+.modal {
+    width: min(460px, calc(100% - 24px));
+    max-width: none;
+    max-height: 90dvh;
+    padding: 0;
+    border: 0;
+    border-radius: 22px;
+    background: white;
+    color: #2d2440;
+    box-shadow: 0 24px 80px #170c3955;
+    overscroll-behavior: contain;
+}
+
+.modal-wide {
+    width: min(960px, calc(100% - 24px));
+}
+
+.modal::backdrop {
+    background: rgb(25 13 48 / 55%);
+    backdrop-filter: blur(4px);
+}
+
+.modal-close {
+    position: sticky;
+    top: 12px;
+    float: right;
+    width: 36px;
+    height: 36px;
+    margin: 12px 12px -48px 0;
+    z-index: 1;
+    border: 1px solid #ddd0ff;
+    border-radius: 50%;
+    color: #5b21b6;
+    background: #f3e8ff;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.modal-close:hover {
+    background: #e4d7ff;
+}
+
+.modal-wide .details-header {
+    padding-right: 28px;
+}
+
+.booking-form {
+    display: grid;
+    gap: 16px;
+    width: 100%;
+    padding: 24px 30px 30px;
+}
+
+.booking-form h2 {
+    padding-right: 32px;
+}
+
+.booking-form h2, .booking-form p {
+    margin: 0;
+}
+
+.booking-form label {
+    display: grid;
+    gap: 8px;
+    min-width: 0;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.booking-form input, .booking-form select {
+    min-width: 0;
+    width: 100%;
+    border: 1px solid #d6c6f4;
+    border-radius: 10px;
+    padding: 12px;
+    background: #faf8ff;
+    color: inherit;
+    font-weight: 400;
+    font-size: 16px;
+}
+
+.booking-form :focus-visible {
+    outline: 2px solid #a78bfa;
+    outline-offset: 2px;
+}
+
+.booking-error {
+    color: #b42340;
+}
+
+.dark-theme .modal {
+    background: #241d31;
+    color: #f5f1ff;
+    color-scheme: dark;
+}
+
+.dark-theme .booking-form input, .dark-theme .booking-form select {
+    background: #302640;
+    border-color: #675384;
+}
+
+.dark-theme .booking-error {
+    color: #ffabb8;
+}
+
+@media (max-width: 600px) {
+    .modal-wide .details-header {
+        padding: 32px 0 20px;
+    }
+
+    .booking-form {
+        padding: 20px;
+    }
+}

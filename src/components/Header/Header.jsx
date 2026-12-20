@@ -1,49 +1,34 @@
+import { Link, NavLink } from 'react-router-dom'
 import './Header.css'
 
-function Header({ currentPage, setCurrentPage, isDarkTheme, toggleTheme }) {
-    const navigationItems = [
-        { id: 'home', title: 'Главная' },
-        { id: 'partners', title: 'Партнёры' },
-        { id: 'about', title: 'О нас' },
-        { id: 'lecturers', title: 'Лекторы' },
-        { id: 'reviews', title: 'Отзывы' },
-        { id: 'login', title: 'Вход' }
-    ]
+const navigationItems = [
+    { path: '/', title: 'Главная' },
+    { path: '/partners', title: 'Партнёры' },
+    { path: '/about', title: 'О нас' },
+    { path: '/lecturers', title: 'Лекторы' },
+    { path: '/reviews', title: 'Отзывы' },
+    { path: '/login', title: 'Вход' }
+]
 
+export default function Header({ isDarkTheme, toggleTheme }) {
     return (
         <header className="header">
-            <button
-                className="header-logo"
-                onClick={() => setCurrentPage('home')}
-            >
-                Лекториум
-            </button>
-
-            <nav className="navigation">
-                {navigationItems.map((item) => (
-                    <button
-                        key={item.id}
-                        className={
-                            currentPage === item.id
-                                ? 'navigation-link active'
-                                : 'navigation-link'
-                        }
-                        onClick={() => setCurrentPage(item.id)}
-                    >
-                        {item.title}
-                    </button>
+            <Link className="header-logo" to="/">Лекториум</Link>
+            <nav className="navigation" aria-label="Основное меню">
+                {navigationItems.map(({ path, title }) => (
+                    <NavLink key={path} to={path} className="navigation-link">
+                        {title}
+                    </NavLink>
                 ))}
             </nav>
-
             <button
                 className="theme-toggle"
                 onClick={toggleTheme}
                 aria-label="Переключить тему"
+                aria-pressed={isDarkTheme}
             >
                 {isDarkTheme ? '☀ Светлая' : '☾ Тёмная'}
             </button>
         </header>
     )
 }
-
-export default Header
