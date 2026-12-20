@@ -1,7 +1,9 @@
+import { useNavigate } from 'react-router-dom'
 import { useState } from 'react'
 import './Login.css'
 
-function Login({ setCurrentPage }) {
+function Login() {
+    const navigate = useNavigate()
     const [isRegister, setIsRegister] = useState(false)
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
@@ -11,7 +13,7 @@ function Login({ setCurrentPage }) {
         e.preventDefault()
        
         alert(isRegister ? 'Регистрация успешна!' : 'Вход выполнен!')
-        setCurrentPage('home')
+        navigate('/')
     }
 
     return (

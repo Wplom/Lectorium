@@ -1,3 +1,5 @@
+import partners from '../../data/partners'
+import { Link, useNavigate } from 'react-router-dom'
 import Hero from '../../components/Hero/Hero' 
 import CtaBanner from '../../components/CtaBanner/CtaBanner'
 import './Home.css'
@@ -23,11 +25,11 @@ const directions = [
     }
 ]
 
-function Home({ setCurrentPage }) {
+function Home() {
+    const navigate = useNavigate()
     return (
         <main className="home">
-            {}
-            <Hero setCurrentPage={setCurrentPage} />
+            <Hero />
 
             <section className="home-about">
                 <div className="section-heading">
@@ -93,7 +95,7 @@ function Home({ setCurrentPage }) {
                             <h3>{direction.title}</h3>
                             <p>{direction.description}</p>
                             <button
-                                onClick={() => setCurrentPage('lecturers')}
+                                onClick={() => navigate('/lecturers')}
                             >
                                 Смотреть лекторов
                             </button>
@@ -102,12 +104,22 @@ function Home({ setCurrentPage }) {
                 </div>
             </section>
 
-            <CtaBanner 
+            <section className="home-partners">
+                <h2>Наши партнёры</h2>
+                <Link to="/partners">
+                    {partners.map(partner => (
+                        <img key={partner.id} src={partner.logoUrl} alt={partner.name} loading="lazy" />
+                    ))}
+                    <span>Все партнёры →</span>
+                </Link>
+            </section>
+
+            <CtaBanner
                 label="Начните обучение"
                 title="Найдите лектора под свои цели"
                 description="Перейдите в каталог и сравните направления, программы и опыт преподавателей."
                 buttonText="Перейти в каталог"
-                onClick={() => setCurrentPage('lecturers')}
+                onClick={() => navigate('/lecturers')}
             />
         </main>
     )

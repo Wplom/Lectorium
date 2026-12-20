@@ -155,3 +155,21 @@
         max-width: 300px;
     }
 }
+.details-info .primary-button {
+    margin-top: 12px;
+}
+
+@media (max-width: 600px) {
+    .details-wrapper, .discipline-block {
+        padding: 16px;
+        overflow-wrap: anywhere;
+    }
+
+    .details-info h1, .details-disciplines h2 {
+        font-size: 24px;
+    }
+
+    .tariffs-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

@@ -1,6 +1,7 @@
+import { Link } from 'react-router-dom'
 import './Hero.css'
 
-function Hero({ setCurrentPage }) {
+function Hero() {
     return (
         <section className="hero">
             <div className="hero-content">
@@ -21,18 +22,12 @@ function Hero({ setCurrentPage }) {
                     но и вдохновляют аудиторию.
                 </p>
                 <div className="hero-actions">
-                    <button
-                        className="primary-button"
-                        onClick={() => setCurrentPage('lecturers')}
-                    >
+                    <Link className="primary-button" to="/lecturers">
                         Найти лектора
-                    </button>
-                    <button
-                        className="secondary-button"
-                        onClick={() => setCurrentPage('about')}
-                    >
+                    </Link>
+                    <Link className="secondary-button" to="/about">
                         О платформе
-                    </button>
+                    </Link>
                 </div>
             </div>
 
